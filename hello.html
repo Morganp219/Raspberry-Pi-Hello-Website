@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pi Git Deploy – Simple Cheat Sheet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Pi Git Deploy – Simple Cheat Sheet</h1>
+    </header>
+
+    <main>
+      <h2>1) Requirements</h2>
+      <ul>
+        <li>Raspberry Pi with internet</li>
+        <li><code>git</code> installed (default on Pi OS)</li>
+        <li>SSH repo URL</li>
+      </ul>
+
+      <h2>2) Make an SSH Key (one time)</h2>
+      <p class="note">This lets your Pi talk to GitHub without typing a password each time.</p>
+      <pre>
+$ ssh-keygen -t ed25519 -C "Email Goes Here"
+# press ENTER for file path, optionally set a passphrase (or ENTER)
+$ more ~/.ssh/id_ed25519.pub
+# copy ALL the text that prints out</pre>
+
+      <h2>3) Add Your Key to GitHub</h2>
+      <ol>
+        <li>Open <a href="https://github.com/settings/keys" target="_blank" rel="noreferrer">github.com/settings/keys</a></li>
+        <li>New SSH key → paste the key → Save</li>
+      </ol>
+      <h2>4) Clone the Repo</h2>
+      <pre>
+      $ mkdir -p ~/sites && cd ~/sites
+      $ git clone git@github.com:&lt;ORG&gt;/&lt;REPO&gt;.git my-site
+      $ cd my-site
+      $ ls
+      # you should see: index.html (this file)</pre>ß
+
+      <h2>5) Website Updated</h2>
+      <pre>
+      # Your site is now live at: http://&lt;PI-IP&gt;/{folder directory}</pre>
+      <p class="note">Find the Pi’s IP:</p>
+      <pre>$ hostname -I</pre>
+
+      <h2>Troubleshooting (quick)</h2>
+      <ul>
+        <li><strong>Permission denied (publickey)</strong> — Add your key to GitHub.</li>
+        <li><strong>Cloned with HTTPS by mistake</strong> — Re-clone using the SSH URL (starts with <code>git@github.com:</code>).</li>
+      </ul>
+
+      
+  </body>
+</html>

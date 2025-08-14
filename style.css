@@ -1,0 +1,67 @@
+/* Simple, readable styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f7f7f7;
+  color: #222;
+}
+
+header {
+  background: #2b6cb0;
+  color: #fff;
+  padding: 14px 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+main {
+  max-width: 800px;
+  margin: 14px auto;
+  background: #fff;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+}
+
+h2 {
+  margin: 16px 0 8px;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 4px;
+}
+
+p, li {
+  line-height: 1.55;
+}
+
+ul, ol {
+  margin: 8px 0 8px 22px;
+}
+
+pre {
+  background: #111;
+  color: #eee;
+  padding: 10px;
+  overflow: auto;
+  border-radius: 4px;
+}
+
+code {
+  background: #eee;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.note {
+  color: #555;
+  font-size: .95rem;
+}
+
+footer {
+  text-align: center;
+  color: #555;
+  font-size: .9rem;
+  padding: 18px 8px 28px;
+}
